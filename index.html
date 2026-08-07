@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- iPhone & Galaxy Mobile Optimization Viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>강화 가족여행(08.13-15) - 2박 3일 강화 스마트 가이드</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <style>
+    :root {
+      /* Marine Eco-Museum Design Tokens */
+      --eco-bg: #f4f8f6;
+      --eco-card-bg: #ffffff;
+      --eco-header-bg: #13392f;
+      --eco-primary: #15803d;
+      --eco-primary-dark: #0e4626;
+      --eco-accent-leaf: #0284c7;
+      --eco-accent-light: #e0f2fe;
+      --eco-border: #cbd5e1;
+      --eco-border-dark: #94a3b8;
+      
+      --food-color: #e11d48;
+      --stay-color: #0f766e;
+      --play-color: #0284c7;
+      --gold-color: #d97706;
+
+      --text-heading: #0f172a;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+
+      --font-main: 'Noto Sans KR', 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(0, 0, 0, 0.03);
+      --box-shadow-hover: 0 20px 35px -10px rgba(15, 23, 42, 0.16), 0 8px 15px -5px rgba(0, 0, 0, 0.06);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--eco-bg);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: env(safe-area-inset-bottom);
+      background-image: 
+        radial-gradient(circle at 5% 10%, rgba(2, 132, 199, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 95% 90%, rgba(21, 128, 61, 0.06) 0%, transparent 40%);
+    }
+
+    /* Smooth Momentum Scrollbar for Mobile */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #0284c7; border-radius: 4px; }
+
+    /* Top Sticky Navbar - Safe Area Aware */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--eco-header-bg);
+      color: #fff;
+      padding: calc(0.8rem + env(safe-area-inset-top)) 1.2rem 0.8rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      width: 100%;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .logo-badge {
+      background: var(--eco-accent-leaf);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .logo-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    .nav-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: #38bdf8;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #13392f 0%, #0f4c3a 50%, #0369a1 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 1.8rem 1.25rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+      border-left: 6px solid var(--eco-accent-leaf);
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #38bdf8;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      max-width: 100%;
+      word-break: keep-all;
+    }
+
+    .hero-title {
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 0.7rem;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      word-break: keep-all;
+    }
+
+    .hero-subtitle {
+      color: #f1f5f9;
+      font-size: 0.9rem;
+      max-width: 900px;
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #f8fafc;
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      max-width: 100%;
+    }
+
+    .stat-pill span {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* Section Header */
+    .section-header {
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--eco-border);
+      padding-bottom: 8px;
+      width: 100%;
+    }
+
+    .section-title {
+      font-size: clamp(1.15rem, 3.5vw, 1.5rem);
+      font-weight: 800;
+      color: var(--eco-primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      word-break: keep-all;
+    }
+
+    .cat-sub-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 2rem 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--eco-header-bg);
+      padding-bottom: 8px;
+      border-bottom: 2px dashed var(--eco-border-dark);
+    }
+
+    /* Separate Accommodation Section Card */
+    .stay-card {
+      background: var(--eco-card-bg);
+      border: 2px solid #0f766e;
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--box-shadow-hover);
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    .stay-img-wrapper {
+      position: relative;
+      min-height: 260px;
+      height: 100%;
+      width: 100%;
+    }
+
+    .stay-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .stay-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #0f766e;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .stay-info {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f0fdfa;
+      width: 100%;
+    }
+
+    .stay-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0f766e;
+      margin-bottom: 0.4rem;
+    }
+
+    .stay-address {
+      color: var(--eco-accent-leaf);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      line-height: 1.45;
+    }
+
+    .stay-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 1.2rem;
+      width: 100%;
+    }
+
+    .feature-item {
+      background: #ffffff;
+      border: 1px solid #ccfbf1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    .feature-item strong {
+      color: #0f766e;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      white-space: normal;
+      word-break: keep-all;
+      -webkit-appearance: none;
+    }
+
+    .btn-primary {
+      background: var(--eco-header-bg);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(19, 57, 47, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--eco-primary-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--eco-header-bg);
+      border: 1.5px solid var(--eco-border-dark);
+    }
+
+    /* Activity Card */
+    .play-card {
+      background: var(--eco-card-bg);
+      border: 2px solid var(--play-color);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--box-shadow-hover);
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    .play-info {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f0f9ff;
+      width: 100%;
+    }
+
+    .play-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--play-color);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Map Layout Section */
+    .map-section {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+      width: 100%;
+    }
+
+    .map-container-box {
+      background: var(--eco-card-bg);
+      border: 1px solid var(--eco-border);
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--box-shadow);
+      width: 100%;
+    }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .map-filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--eco-border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: normal;
+      word-break: keep-all;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--eco-header-bg);
+      color: #ffffff;
+      border-color: var(--eco-header-bg);
+    }
+
+    /* Leaflet Map Vertical Height Optimization for Mobile Viewport */
+    #leaflet-map {
+      width: 100%;
+      height: 540px;
+      border-radius: 12px;
+      border: 1px solid var(--eco-border);
+      z-index: 1;
+    }
+
+    /* Route Sidebar */
+    .route-sidebar {
+      background: var(--eco-card-bg);
+      border: 1px solid var(--eco-border);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: var(--box-shadow);
+      display: flex;
+      flex-direction: column;
+      max-height: 550px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+    }
+
+    .timeline-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--eco-header-bg);
+      margin-bottom: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .day-tab-group {
+      display: flex;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+      border: 1px solid var(--eco-border);
+      width: 100%;
+    }
+
+    .day-tab {
+      flex: 1;
+      text-align: center;
+      padding: 6px 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .day-tab.active {
+      background: var(--eco-header-bg);
+      color: #ffffff;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      width: 100%;
+    }
+
+    .timeline-list::before {
+      content: '';
+      position: absolute;
+      left: 17px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: var(--eco-border-dark);
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .timeline-node {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--eco-accent-leaf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--eco-header-bg);
+      flex-shrink: 0;
+    }
+
+    .timeline-content {
+      background: #f8fafc;
+      border: 1px solid var(--eco-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      flex-grow: 1;
+      width: 100%;
+    }
+
+    .timeline-time {
+      font-size: 0.72rem;
+      color: var(--eco-accent-leaf);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .timeline-name {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--eco-header-bg);
+    }
+
+    .timeline-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Directory Spots Section */
+    .spots-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .search-box {
+      background: #ffffff;
+      border: 1.5px solid var(--eco-border-dark);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 280px;
+      max-width: 100%;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-family: var(--font-main);
+      outline: none;
+      width: 100%;
+    }
+
+    .category-block {
+      margin-bottom: 2.5rem;
+      width: 100%;
+    }
+
+    .spots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+      width: 100%;
+    }
+
+    .spot-card {
+      background: var(--eco-card-bg);
+      border: 1px solid var(--eco-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: var(--box-shadow);
+      width: 100%;
+    }
+
+    .spot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--box-shadow-hover);
+      border-color: var(--eco-accent-leaf);
+    }
+
+    .spot-img-box {
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      background: #f1f5f9;
+      width: 100%;
+    }
+
+    .spot-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .spot-card:hover .spot-img-box img {
+      transform: scale(1.05);
+    }
+
+    .spot-cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .cat-food { background: var(--food-color); }
+    .cat-stay { background: var(--stay-color); }
+    .cat-play { background: var(--play-color); }
+
+    .spot-distance {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(19, 57, 47, 0.9);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      max-width: calc(100% - 20px);
+      word-break: keep-all;
+    }
+
+    .spot-body {
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .spot-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--eco-header-bg);
+      margin-bottom: 4px;
+    }
+
+    .spot-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .spot-tag {
+      font-size: 0.72rem;
+      background: #f1f5f9;
+      color: var(--eco-header-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      border: 1px solid var(--eco-border);
+    }
+
+    .spot-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .spot-menu {
+      background: #f8fafc;
+      border-left: 3px solid var(--eco-accent-leaf);
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: var(--eco-header-bg);
+      margin-bottom: 1rem;
+      border-radius: 0 6px 6px 0;
+      font-weight: 600;
+    }
+
+    .spot-footer-btns {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    /* Checklist Section */
+    .prep-box {
+      background: var(--eco-card-bg);
+      border: 1px solid var(--eco-border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: var(--box-shadow);
+      margin-bottom: 2.5rem;
+      width: 100%;
+    }
+
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      width: 100%;
+    }
+
+    .prep-card {
+      background: #f8fafc;
+      border: 1px solid var(--eco-border);
+      border-radius: 12px;
+      padding: 1rem;
+      width: 100%;
+    }
+
+    .prep-card h4 {
+      font-size: 0.95rem;
+      color: var(--eco-header-bg);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--eco-accent-leaf);
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-light);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--eco-header-bg);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1rem calc(2rem + env(safe-area-inset-bottom)) 1rem;
+      font-size: 0.82rem;
+      width: 100%;
+    }
+
+    /* Comprehensive iPhone & Galaxy Mobile Responsive Optimization */
+    @media (max-width: 768px) {
+      .container { padding: 0.8rem 0.75rem; }
+      
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: calc(0.6rem + env(safe-area-inset-top)) 0.8rem 0.6rem 0.8rem;
+      }
+      .logo-title { font-size: 0.95rem; white-space: normal; }
+      .nav-links { width: 100%; justify-content: space-between; }
+
+      .hero-banner { padding: 1.25rem 1rem; }
+      .hero-title { font-size: 1.3rem; }
+      .stat-pills { flex-direction: column; gap: 6px; }
+      .stat-pill { width: 100%; }
+
+      .map-section { grid-template-columns: 1fr; }
+      #leaflet-map { height: 480px; }
+
+      .stay-card, .play-card { grid-template-columns: 1fr; }
+      .stay-img-wrapper { height: 220px; min-height: 220px; }
+      .stay-info, .play-info { padding: 1rem; }
+      .stay-features { grid-template-columns: 1fr; gap: 6px; }
+      .btn-group { flex-direction: column; width: 100%; gap: 8px; }
+      .btn-group .btn { width: 100%; justify-content: center; }
+
+      .spots-grid { grid-template-columns: 1fr; }
+      .spot-footer-btns { flex-direction: column; width: 100%; gap: 6px; }
+      .spot-footer-btns .btn { width: 100%; justify-content: center; }
+      .search-box { width: 100%; }
+      #category-tab-buttons { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="logo-group">
+      <span class="logo-badge">🌊 강화도 에코 가이드</span>
+      <span class="logo-title">강화 가족여행 (08.13-15)</span>
+    </div>
+    <div class="nav-links">
+      <a href="#stay" class="nav-link">숙소 안내</a>
+      <a href="#play-section" class="nav-link">놀거리 안내</a>
+      <a href="#food-section" class="nav-link">식당 안내</a>
+      <a href="#map-section" class="nav-link">동선 지도</a>
+      <a href="#prep" class="nav-link">체크리스트</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <!-- Hero Banner -->
+    <header class="hero-banner">
+      <div class="hero-tag">🏖️ 2026.08.13 (목) - 08.15 (토) | 2박 3일 강화도 힐링 가족여행</div>
+      <h1 class="hero-title">청라자이 ➔ 루미에르스테이 강화도 가족여행 가이드</h1>
+      <p class="hero-subtitle">
+        인천 청라자이 아파트에서 출발하여 초지대교를 건너 루미에르스테이 풀빌라 펜션으로 이어지는 2박 3일 힐링 코스입니다. 숙소 정보, 추천 놀거리(**강화바다낚시터** - 24시간 바다낚시 체험), 8곳의 추천 맛집을 명확히 분리하여 완벽 연동하였습니다.
+      </p>
+      <div class="stat-pills">
+        <div class="stat-pill">📍 출발지: <span>인천 서구 청라자이 아파트</span></div>
+        <div class="stat-pill">🏠 베이스캠프: <span>루미에르스테이 (길상면)</span></div>
+        <div class="stat-pill">🎣 놀거리 체험: <span>강화바다낚시터 (숙소에서 차로 8분)</span></div>
+        <div class="stat-pill">🚗 숙소-식당/놀거리: <span>평균 8분 ~ 18분 소요</span></div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: Separate Accommodation Section -->
+    <section id="stay">
+      <div class="section-header">
+        <h2 class="section-title">🏡 1. 베이스캠프 숙소 안내 (Basecamp)</h2>
+      </div>
+      <div class="stay-card">
+        <div class="stay-img-wrapper">
+          <img src="https://ldb-phinf.pstatic.net/20250509_216/1746777025628rQl1O_JPEG/%BD%E6%B3%D7%C0%CF_%B0%A1%B7%CE_%C5%A9%B0%D4.jpeg" alt="루미에르스테이">
+          <span class="stay-badge">⭐ BASECAMP (2박 3일)</span>
+        </div>
+        <div class="stay-info">
+          <div>
+            <h3 class="stay-name">루미에르스테이</h3>
+            <div class="stay-address">📍 인천 강화군 길상면 피미길32번길 19-10 (길직리 418-16)</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
+              강화도 길상면에 위치한 프리미엄 독채 풀빌라 펜션입니다. 사계절 온수 수영장과 넓은 프라이빗 바비큐 테라스, 세련된 인테리어로 2박 3일 가족 모임과 휴식에 최적화되어 있습니다.
+            </p>
+            <div class="stay-features">
+              <div class="feature-item">
+                <strong>🏊‍♂️ 프리미엄 온수 풀</strong>
+                사계절 프라이빗 대형 수영장
+              </div>
+              <div class="feature-item">
+                <strong>🍖 개별 숯불 BBQ</strong>
+                넓은 야외 테라스 & 바비큐존
+              </div>
+              <div class="feature-item">
+                <strong>🏡 독채 감성 공간</strong>
+                프라이빗 세련된 감성 풀빌라
+              </div>
+              <div class="feature-item">
+                <strong>🚗 초지대교 10분</strong>
+                청라자이에서 35분 드라이브
+              </div>
+            </div>
+          </div>
+          <div class="btn-group">
+            <a href="https://naver.me/FsRpw39C" target="_blank" class="btn btn-primary">
+              🗺️ 네이버지도 숙소 보기
+            </a>
+            <button onclick="focusMapSpot(37.6612277, 126.4806081, '루미에르스테이')" class="btn btn-outline">
+              📍 지도 위치 확인
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Separate Activity/Play Section -->
+    <section id="play-section">
+      <div class="section-header">
+        <h2 class="section-title">🎣 2. 강화도 추천 놀거리 & 체험 안내 (Activity)</h2>
+      </div>
+      <div class="play-card">
+        <div class="stay-img-wrapper">
+          <img src="https://ldb-phinf.pstatic.net/20260401_110/1775050640108L8wpJ_JPEG/%BE%DF%B0%A3%B0%A3%C6%C7.jpg" alt="강화바다낚시터">
+          <span class="stay-badge" style="background: var(--play-color);">🎣 PLAY & ACTIVITY (숙소에서 8분)</span>
+        </div>
+        <div class="play-info">
+          <div>
+            <h3 class="play-name">강화바다낚시터</h3>
+            <div class="stay-address">📍 인천 강화군 길상면 해안남로 47 (초지리 1251-354)</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
+              강화도 길상면 초지리 초지대교 근처에 위치한 대형 바다낚시터입니다. 24시간 연중무휴로 운영되며 우럭, 참돔 등 싱싱한 횟감을 직접 낚아볼 수 있는 온 가족 힐링 체험 장소입니다.
+            </p>
+            <div class="stay-features">
+              <div class="feature-item" style="border-color: #bae6fd;">
+                <strong style="color: var(--play-color);">🎣 24시간 연중무휴</strong>
+                주야간 언제든 바다낚시 체험
+              </div>
+              <div class="feature-item" style="border-color: #bae6fd;">
+                <strong style="color: var(--play-color);">🐟 우럭/참돔 낚시</strong>
+                방류 시설 완비 & 시원한 손맛
+              </div>
+              <div class="feature-item" style="border-color: #bae6fd;">
+                <strong style="color: var(--play-color);">🚗 숙소에서 8분</strong>
+                루미에르스테이에서 7.2km
+              </div>
+              <div class="feature-item" style="border-color: #bae6fd;">
+                <strong style="color: var(--play-color);">⛺ 방갈로 & 쉼터</strong>
+                온 가족 편안하게 쉬는 공간
+              </div>
+            </div>
+          </div>
+          <div class="btn-group">
+            <a href="https://naver.me/xXwI1vEG" target="_blank" class="btn btn-primary" style="background: var(--play-color);">
+              🗺️ 네이버지도 낚시터 보기
+            </a>
+            <button onclick="focusMapSpot(37.6231355, 126.5325911, '강화바다낚시터')" class="btn btn-outline">
+              📍 지도 위치 확인
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Separate Restaurants Section -->
+    <section id="food-section">
+      <div class="spots-header">
+        <h2 class="section-title">🍖 3. 강화도 추천 맛집 안내 (숙소에서 차로 9분~18분)</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; width: 100%;">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="spot-search" placeholder="맛집 장소명, 소요시간, 키워드 검색..." oninput="renderSpots()">
+          </div>
+          <div class="map-filters" id="category-tab-buttons">
+            <button class="filter-btn active" data-filter="all" onclick="setSpotTab('all', this)">전체보기 (8)</button>
+            <button class="filter-btn" data-filter="korean" onclick="setSpotTab('korean', this)">🍚 한식/백반 (4)</button>
+            <button class="filter-btn" data-filter="special" onclick="setSpotTab('special', this)">🍜 쌀국수/짬뽕 (2)</button>
+            <button class="filter-btn" data-filter="meat" onclick="setSpotTab('meat', this)">🔥 닭볶음탕/버거 (2)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categorized Restaurant Grid -->
+      <div id="categorized-sections-container">
+        <div id="block-all" class="category-block">
+          <div id="grid-all" class="spots-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map & Route Section -->
+    <section id="map-section">
+      <div class="section-header">
+        <h2 class="section-title">🗺️ 4. 동선 및 주변 위치 인터랙티브 지도 (숙소 + 놀거리 + 맛집 전체 보기)</h2>
+      </div>
+      <div class="map-section">
+        
+        <!-- Leaflet Map Container -->
+        <div class="map-container-box">
+          <div class="map-header">
+            <span style="font-weight: 800; color: var(--eco-header-bg);">🌊 청라자이 ➔ 루미에르스테이 동선 맵</span>
+            <div class="map-filters">
+              <button class="filter-btn" onclick="resetMapBounds()">📍 전체 지도 한눈에 보기 (Reset)</button>
+              <button class="filter-btn active" onclick="filterMapCategory('all', this)">전체보기 (10)</button>
+              <button class="filter-btn" data-cat="stay" onclick="filterMapCategory('stay', this)">🏠 숙소만</button>
+              <button class="filter-btn" data-cat="play" onclick="filterMapCategory('play', this)">🎣 놀거리만 (1)</button>
+              <button class="filter-btn" data-cat="food" onclick="filterMapCategory('food', this)">🍖 맛집만 (8)</button>
+            </div>
+          </div>
+          <div id="leaflet-map"></div>
+        </div>
+
+        <!-- Sidebar Timeline -->
+        <div class="route-sidebar">
+          <div class="timeline-title">
+            <span>📅 2박 3일 추천 일정도</span>
+            <a href="https://naver.me/IFEmYwlR" target="_blank" style="font-size: 0.78rem; color: var(--eco-accent-leaf); text-decoration: underline; font-weight: 700;">네이버 길찾기 연동</a>
+          </div>
+
+          <div class="day-tab-group">
+            <div class="day-tab active" onclick="switchDayTimeline('day1', this)">1일차 (8/13 목)</div>
+            <div class="day-tab" onclick="switchDayTimeline('day2', this)">2일차 (8/14 금)</div>
+            <div class="day-tab" onclick="switchDayTimeline('day3', this)">3일차 (8/15 토)</div>
+          </div>
+
+          <!-- Day 1 List -->
+          <div id="timeline-day1" class="timeline-list">
+            <div class="timeline-item">
+              <div class="timeline-node">1</div>
+              <div class="timeline-content">
+                <div class="timeline-time">11:00 - 12:00</div>
+                <div class="timeline-name">청라자이 출발 & 초지대교 드라이브</div>
+                <div class="timeline-desc">청라자이 아파트 출발 ➔ 수도권 제2순환고속도로 ➔ 초지대교 진입 (35분 소요)</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-node">2</div>
+              <div class="timeline-content">
+                <div class="timeline-time">12:30 - 13:40</div>
+                <div class="timeline-name">점심: 마니산 솥뚜껑 닭볶음탕 or 쌈밥이네</div>
+                <div class="timeline-desc">마니산 솥뚜껑(숙소에서 9분) 또는 쌈밥이네(숙소에서 18분)</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-node" style="border-color: var(--gold-color); color: var(--gold-color);">3</div>
+              <div class="timeline-content" style="border-color: #fde68a;">
+                <div class="timeline-time" style="color: var(--gold-color);">15:00 - 18:00</div>
+                <div class="timeline-name">루미에르스테이 체크인 & 온수풀 수영</div>
+                <div class="timeline-desc">숙소 입실 ➔ 온수 수영장 물놀이 & 티타임 힐링</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-node" style="border-color: var(--food-color); color: var(--food-color);">4</div>
+              <div class="timeline-content">
+                <div class="timeline-time" style="color: var(--food-color);">18:30 - 21:30</div>
+                <div class="timeline-name">프라이빗 테라스 바비큐 파티</div>
+                <div class="timeline-desc">개별 테라스에서 맛있는 고기와 맥주 바비큐 파티</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day 2 List -->
+          <div id="timeline-day2" class="timeline-list" style="display: none;">
+            <div class="timeline-item">
+              <div class="timeline-node">1</div>
+              <div class="timeline-content">
+                <div class="timeline-time">10:30 - 11:30</div>
+                <div class="timeline-name">아침 힐링 & 산책</div>
+                <div class="timeline-desc">길상면 정갈한 시골길 산책 & 전등사 산책</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-node">2</div>
+              <div class="timeline-content">
+                <div class="timeline-time">12:00 - 13:30</div>
+                <div class="timeline-name">점심: 강화할매해도리탕 or 농가의식탁</div>
+                <div class="timeline-desc">해도리탕(숙소에서 10분) 또는 농가의식탁 정식(숙소에서 11분)</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-node" style="border-color: var(--play-color); color: var(--play-color);">3</div>
+              <div class="timeline-content" style="border-color: #bae6fd;">
+                <div class="timeline-time" style="color: var(--play-color);">14:00 - 16:30</div>
+                <div class="timeline-name">강화바다낚시터 체험 or 동막해변</div>
+                <div class="timeline-desc">강화바다낚시터 손맛 체험(숙소에서 8분) 또는 동막해변 갯벌 산책 & 홀시스 버거</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-node">4</div>
+              <div class="timeline-content">
+                <div class="timeline-time">18:00 - 20:00</div>
+                <div class="timeline-name">저녁: 육짬 강화도본점 or 수라정 한정식</div>
+                <div class="timeline-desc">육짬 고기짬뽕(숙소에서 11분) or 수라정 한정식(숙소에서 11분)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day 3 List -->
+          <div id="timeline-day3" class="timeline-list" style="display: none;">
+            <div class="timeline-item">
+              <div class="timeline-node">1</div>
+              <div class="timeline-content">
+                <div class="timeline-time">10:30 - 11:00</div>
+                <div class="timeline-name">체크아웃 & 강화 해안 드라이브</div>
+                <div class="timeline-desc">루미에르스테이 퇴실 ➔ 길상 해안도로 드라이브</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-node">2</div>
+              <div class="timeline-content">
+                <div class="timeline-time">11:30 - 13:00</div>
+                <div class="timeline-name">점심: 포앤박강화쌀국수</div>
+                <div class="timeline-desc">포앤박 쌀국수(숙소에서 11분)로 양지 쌀국수 & 분짜 점심</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-node">3</div>
+              <div class="timeline-content">
+                <div class="timeline-time">13:30 - 14:30</div>
+                <div class="timeline-name">복귀 (청라자이 아파트)</div>
+                <div class="timeline-desc">초지대교를 지나 청라자이 안전 귀가</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Preparation Checklist -->
+    <section id="prep">
+      <div class="section-header">
+        <h2 class="section-title">📋 5. 2박 3일 강화 가족여행 준비물 체크리스트</h2>
+      </div>
+      <div class="prep-box">
+        <div class="prep-grid">
+          
+          <div class="prep-card">
+            <h4>🍖 바비큐 & 펜션 먹거리</h4>
+            <ul class="checklist">
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>삼겹살 / 목살 / 소시지 / 꼬치</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>쌈채소(상추, 깻잎) & 마늘, 고추</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>쌈장, 소금, 와사비, 김치</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>햇반, 라면, 와인, 맥주, 음료수</span></li>
+            </ul>
+          </div>
+
+          <div class="prep-card">
+            <h4>🏊‍♂️ 온수 풀빌라 & 물놀이 용품</h4>
+            <ul class="checklist">
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>수영복 / 래시가드 / 아쿠아슈즈</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>튜브 / 방수팩 / 썬크림</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>비치타월 & 젖은 옷 비닐팩</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>썬글라스 & 챙모자</span></li>
+            </ul>
+          </div>
+
+          <div class="prep-card">
+            <h4>🎣 낚시터 & 야외 활동 용품</h4>
+            <ul class="checklist">
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>모자 & 썬글라스 & 썬크림</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>낚시대 / 릴 / 바늘 / 미끼 (대여가능)</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>쿨러백 & 아이스팩 (횟감 보관용)</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>손소독제, 물티슈, 간식거리</span></li>
+            </ul>
+          </div>
+
+          <div class="prep-card">
+            <h4>🔌 세면 & 전자기기 / 기타</h4>
+            <ul class="checklist">
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>개인 칫솔 & 세면도구</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>휴대폰 충전기 & 멀티탭</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>블루투스 스피커 & 보드게임</span></li>
+              <li class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>상처 연고, 밴드, 소화제 (비상약)</span></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 강화 가족여행(08.13-15) | 청라자이 ➔ 루미에르스테이 가이드</p>
+    <p style="margin-top: 6px; font-size: 0.78rem; color: #64748b;">강화바다낚시터 놀거리 스팟 추가 및 모바일 최적화 완료</p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // 8 Restaurants data with exact calculated driving times from Lumiere Stay
+    const restaurantsData = [
+      {
+        id: 'food-8',
+        category: 'food',
+        subCat: 'meat',
+        name: '마니산솥뚜껑닭볶음탕 강화도점',
+        lat: 37.6374957,
+        lng: 126.5281432,
+        dist: '🚗 숙소에서 차로 9분 (6.7km)',
+        driveTime: '9분',
+        tags: ['솥뚜껑닭볶음탕', '참숯불', '길상면', '볶음밥별미'],
+        desc: '대형 솥뚜껑 위에 참숯으로 진하게 졸여내는 얼큰한 닭볶음탕 대표 맛집.',
+        menu: '대표메뉴: 참숯 솥뚜껑 닭볶음탕, 라면사리, 셀프 볶음밥',
+        img: 'https://ldb-phinf.pstatic.net/20241021_265/1729460550755f5KYh_JPEG/1729032422540.jpg',
+        naverUrl: 'https://naver.me/x5lLYEbH'
+      },
+      {
+        id: 'food-3',
+        category: 'food',
+        subCat: 'korean',
+        name: '강화할매해도리탕',
+        lat: 37.6163926,
+        lng: 126.5098853,
+        dist: '🚗 숙소에서 차로 10분 (7.6km)',
+        driveTime: '10분',
+        tags: ['해물해도리탕', '닭해물탕', '푸짐한해물', '길상면'],
+        desc: '싱싱한 해산물과 닭이 듬뿍 들어간 시원하고 얼큰한 해물 해도리탕 대표 맛집.',
+        menu: '대표메뉴: 강화 할매 해도리탕, 닭해물탕, 칼국수 사리, 볶음밥',
+        img: 'https://ldb-phinf.pstatic.net/20250822_165/1755851499441vpN42_JPEG/%C7%D8%B5%B5%B8%AE%C5%C1.jpg',
+        naverUrl: 'https://naver.me/G5P8Q7p8'
+      },
+      {
+        id: 'food-1',
+        category: 'food',
+        subCat: 'special',
+        name: '포앤박강화쌀국수',
+        lat: 37.6051773,
+        lng: 126.4827835,
+        dist: '🚗 숙소에서 차로 11분 (8.4km)',
+        driveTime: '11분',
+        tags: ['쌀국수맛집', '베트남음식', '양지쌀국수', '길상면'],
+        desc: '강화 길상면 해안남로에 위치한 깊고 진한 육수의 베트남 쌀국수 맛집. 깔끔하고 정갈한 베트남 요리 전문점.',
+        menu: '대표메뉴: 진국 양지 쌀국수, 직화 분짜, 수제 반미, 스프링롤',
+        img: 'https://ldb-phinf.pstatic.net/20250924_109/1758682322381PB96z_JPEG/1722094404577.jpg',
+        naverUrl: 'https://naver.me/5cqN5N51'
+      },
+      {
+        id: 'food-2',
+        category: 'food',
+        subCat: 'korean',
+        name: '농가의식탁',
+        lat: 37.7081881,
+        lng: 126.5148352,
+        dist: '🚗 숙소에서 차로 11분 (8.1km)',
+        driveTime: '11분',
+        tags: ['한식정식', '농가한상', '선원면', '정갈한찬'],
+        desc: '강화 선원면 해안동로 2층에 위치한 정갈한 한식 농가 한상 차림 맛집. 건강하고 깔끔한 가족 외식 명소.',
+        menu: '대표메뉴: 농가 한상 정식, 구운 삼겹살 샐러드, 정갈한 가정식',
+        img: 'https://ldb-phinf.pstatic.net/20260517_281/1779006324951jxXtn_JPEG/DSC05343.jpg',
+        naverUrl: 'https://naver.me/GUvDG79k'
+      },
+      {
+        id: 'food-4',
+        category: 'food',
+        subCat: 'special',
+        name: '육짬 강화도본점',
+        lat: 37.6260169,
+        lng: 126.5337643,
+        dist: '🚗 숙소에서 차로 11분 (8.2km)',
+        driveTime: '11분',
+        tags: ['고기짬뽕', '눈꽃탕수육', '길상면중식', '진한육수'],
+        desc: '진한 고기 육수의 얼큰한 짬뽕과 바삭하고 쫀득한 눈꽃 탕수육으로 유명한 강화도 대표 중식당.',
+        menu: '대표메뉴: 육짬뽕, 눈꽃 탕수육, 쟁반 짜장, 군만두',
+        img: 'https://ldb-phinf.pstatic.net/20250218_110/1739854233885fH5qX_JPEG/%C0%B0%C2%AB_%C4%C1%BC%C1%BB%E7%C1%F8_2_%C0%FA%C8%AD%C1%FA.jpg',
+        naverUrl: 'https://naver.me/xPvTJUu9'
+      },
+      {
+        id: 'food-5',
+        category: 'food',
+        subCat: 'korean',
+        name: '강화 한정식 수라정',
+        lat: 37.7145375,
+        lng: 126.4679806,
+        dist: '🚗 숙소에서 차로 11분 (8.1km)',
+        driveTime: '11분',
+        tags: ['한정식', '수라상', '선원면', '가족모임'],
+        desc: '강화 선원면 중앙로에 위치한 정갈하고 기품 있는 수라상 한정식 전문점.',
+        menu: '대표메뉴: 수라정 한정식, 떡갈비 정식, 모둠전, 정갈한 반찬',
+        img: 'https://ldb-phinf.pstatic.net/20241118_243/1731912724887DgKu5_JPEG/%B0%AD%C8%AD%B5%B5%BC%F6%B6%F3%C1%A4-%C0%CF%B9%DD1.jpg',
+        naverUrl: 'https://naver.me/FXZ8xPEi'
+      },
+      {
+        id: 'food-6',
+        category: 'food',
+        subCat: 'meat',
+        name: '홀시스 (수제버거 & 카페)',
+        lat: 37.7123605,
+        lng: 126.4542852,
+        dist: '🚗 숙소에서 차로 11분 (8.3km)',
+        driveTime: '11분',
+        tags: ['수제버거', '불은면', '감성카페', '프리미엄버거'],
+        desc: '강화 불은면에 위치한 아늑한 감성의 프리미엄 수제버거 & 카페 명소.',
+        menu: '대표메뉴: 시그니처 수제버거, 감자튀김, 스페셜티 커피',
+        img: 'https://ldb-phinf.pstatic.net/20260612_218/1781264705118N0M3l_JPEG/IMG_3830.jpg',
+        naverUrl: 'https://naver.me/F8b20yTy'
+      },
+      {
+        id: 'food-7',
+        category: 'food',
+        subCat: 'korean',
+        name: '쌈밥이네 강화도본점',
+        lat: 37.6350402,
+        lng: 126.3742862,
+        dist: '🚗 숙소에서 차로 18분 (13.2km)',
+        driveTime: '18분',
+        tags: ['제육쌈밥', '오션뷰맛집', '화도면', '우렁쌈밥'],
+        desc: '강화 화도면 해안남로에 위치한 오션뷰 제육 쌈밥 대표 맛집. 신선한 쌈채소 무한 리필.',
+        menu: '대표메뉴: 간장제육 쌈밥, 매콤제육 쌈밥, 우렁쌈밥 정식',
+        img: 'https://ldb-phinf.pstatic.net/20241224_256/1735026810154FCxTh_JPEG/5.jpg',
+        naverUrl: 'https://naver.me/5OnGbZtG'
+      }
+    ];
+
+    // Activity spot: 강화바다낚시터
+    const playData = {
+      id: 'play-1',
+      category: 'play',
+      name: '강화바다낚시터 (놀거리)',
+      lat: 37.6231355,
+      lng: 126.5325911,
+      dist: '🚗 숙소에서 차로 8분 (7.2km)',
+      tags: ['바다낚시터', '24시간영업', '우럭참돔', '초지리', '가족체험'],
+      desc: '강화도 길상면 초지리 초지대교 근처에 위치한 대형 바다낚시터. 24시간 연중무휴로 즐기는 온 가족 힐링 낚시 체험.',
+      menu: '특징: 24시간 낚시 가능, 우럭/참돔 방류, 방갈로 쉼터 구비',
+      img: 'https://ldb-phinf.pstatic.net/20260401_110/1775050640108L8wpJ_JPEG/%BE%DF%B0%A3%B0%A3%C6%C7.jpg',
+      naverUrl: 'https://naver.me/xXwI1vEG'
+    };
+
+    const stayData = {
+      id: 'stay-1',
+      category: 'stay',
+      name: '루미에르스테이 (숙소)',
+      lat: 37.6612277,
+      lng: 126.4806081,
+      dist: '베이스캠프 (길상면)',
+      tags: ['독채풀빌라', '사계절온수풀', '개별BBQ', '길상면'],
+      desc: '강화도 길상면에 위치한 프리미엄 독채 풀빌라 펜션. 프라이빗 온수 수영장과 넓은 야외 바비큐 테라스 완비.',
+      menu: '시설: 사계절 온수 풀, 독채 객실, 개별 숯불 BBQ 테라스',
+      img: 'https://ldb-phinf.pstatic.net/20250509_216/1746777025628rQl1O_JPEG/%BD%E6%B3%D7%C0%CF_%B0%A1%B7%CE_%C5%A9%B0%D4.jpeg',
+      naverUrl: 'https://naver.me/FsRpw39C'
+    };
+
+    let map;
+    let markers = [];
+    let currentCategoryFilter = 'all';
+    let currentTabFilter = 'all';
+
+    const catColors = {
+      stay: '#0f766e',
+      play: '#0284c7',
+      food: '#e11d48'
+    };
+
+    function initMap() {
+      map = L.map('leaflet-map', {
+        touchZoom: true,
+        dragging: true,
+        tap: true
+      });
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      renderMapMarkers();
+      drawRoutes();
+      resetMapBounds();
+    }
+
+    function createCustomIcon(category) {
+      let color = catColors.food;
+      let symbol = '🍖';
+
+      if (category === 'stay') {
+        color = catColors.stay;
+        symbol = '🏠';
+      } else if (category === 'play') {
+        color = catColors.play;
+        symbol = '🎣';
+      }
+      
+      const html = `
+        <div style="
+          background: ${color};
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border: 2px solid #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 17px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+          cursor: pointer;
+          ${category === 'stay' ? 'transform: scale(1.25); animation: pulse 2s infinite;' : ''}
+        ">
+          ${symbol}
+        </div>
+      `;
+
+      return L.divIcon({
+        html: html,
+        className: 'custom-leaflet-marker',
+        iconSize: [36, 36],
+        iconAnchor: [18, 18]
+      });
+    }
+
+    function renderMapMarkers() {
+      markers.forEach(m => map.removeLayer(m.layer));
+      markers = [];
+
+      // Stay marker
+      if (currentCategoryFilter === 'all' || currentCategoryFilter === 'stay') {
+        const iconStay = createCustomIcon('stay');
+        const mStay = L.marker([stayData.lat, stayData.lng], { icon: iconStay }).addTo(map);
+        mStay.bindPopup(`
+          <div style="font-family: 'Noto Sans KR', sans-serif; padding: 4px; max-width: 230px;">
+            <div style="font-weight: 800; font-size: 1rem; color: #0f766e; margin-bottom: 4px;">${stayData.name}</div>
+            <div style="font-size: 0.8rem; color: #475569; margin-bottom: 6px;">📍 ${stayData.dist}</div>
+            <div style="font-size: 0.8rem; color: #047857; font-weight: 700; margin-bottom: 8px;">🏠 2박 3일 강화 여행 베이스캠프</div>
+            <a href="${stayData.naverUrl}" target="_blank" style="display: inline-block; background: #0f766e; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; text-decoration: none;">🗺️ 네이버 길찾기</a>
+          </div>
+        `);
+        markers.push({ id: stayData.id, category: 'stay', layer: mStay });
+      }
+
+      // Play marker (강화바다낚시터)
+      if (currentCategoryFilter === 'all' || currentCategoryFilter === 'play') {
+        const iconPlay = createCustomIcon('play');
+        const mPlay = L.marker([playData.lat, playData.lng], { icon: iconPlay }).addTo(map);
+        mPlay.bindPopup(`
+          <div style="font-family: 'Noto Sans KR', sans-serif; padding: 4px; max-width: 230px;">
+            <div style="font-weight: 800; font-size: 1rem; color: #0284c7; margin-bottom: 4px;">${playData.name}</div>
+            <div style="font-size: 0.85rem; color: #0284c7; font-weight: 800; margin-bottom: 6px; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block;">
+              ${playData.dist}
+            </div>
+            <div style="font-size: 0.82rem; color: #334155; margin-bottom: 8px; line-height: 1.4;">${playData.desc}</div>
+            <a href="${playData.naverUrl}" target="_blank" style="display: inline-block; background: #0284c7; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; text-decoration: none;">🗺️ 네이버 길찾기</a>
+          </div>
+        `);
+        markers.push({ id: playData.id, category: 'play', layer: mPlay });
+      }
+
+      // Restaurant markers
+      if (currentCategoryFilter === 'all' || currentCategoryFilter === 'food') {
+        restaurantsData.forEach(spot => {
+          const icon = createCustomIcon('food');
+          const markerLayer = L.marker([spot.lat, spot.lng], { icon: icon }).addTo(map);
+
+          const popupHtml = `
+            <div style="font-family: 'Noto Sans KR', sans-serif; padding: 4px; max-width: 230px;">
+              <div style="font-weight: 800; font-size: 1rem; color: #13392f; margin-bottom: 4px;">${spot.name}</div>
+              <div style="font-size: 0.85rem; color: #0284c7; font-weight: 800; margin-bottom: 6px; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block;">
+                ${spot.dist}
+              </div>
+              <div style="font-size: 0.82rem; color: #334155; margin-bottom: 8px; line-height: 1.4;">${spot.desc}</div>
+              <a href="${spot.naverUrl}" target="_blank" style="
+                display: inline-block;
+                background: #13392f;
+                color: #fff;
+                padding: 6px 12px;
+                border-radius: 6px;
+                font-size: 0.78rem;
+                font-weight: 700;
+                text-decoration: none;
+              ">🗺️ 네이버 길찾기</a>
+            </div>
+          `;
+
+          markerLayer.bindPopup(popupHtml);
+          markers.push({ id: spot.id, category: 'food', layer: markerLayer });
+        });
+      }
+    }
+
+    // Auto fit map bounds so all markers are 100% visible on map
+    function resetMapBounds() {
+      if (markers.length > 0) {
+        const group = L.featureGroup(markers.map(m => m.layer));
+        map.fitBounds(group.getBounds().pad(0.12));
+      }
+    }
+
+    function drawRoutes() {
+      const routeCoords = [
+        [37.5305, 126.6625], // 청라자이
+        [37.6321, 126.5412], // 초지대교
+        [37.6231355, 126.5325911], // 강화바다낚시터
+        [37.6612277, 126.4806081]  // 루미에르스테이
+      ];
+
+      L.polyline(routeCoords, {
+        color: '#0284c7',
+        weight: 4,
+        dashArray: '8, 8',
+        opacity: 0.85
+      }).addTo(map);
+    }
+
+    function filterMapCategory(cat, btn) {
+      currentCategoryFilter = cat;
+      document.querySelectorAll('.map-filters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMapMarkers();
+      resetMapBounds();
+    }
+
+    function focusMapSpot(lat, lng, name) {
+      const mapSection = document.getElementById('map-section');
+      mapSection.scrollIntoView({ behavior: 'smooth' });
+
+      map.flyTo([lat, lng], 14, {
+        animate: true,
+        duration: 1.2
+      });
+
+      const found = markers.find(m => Math.abs(m.layer.getLatLng().lat - lat) < 0.0001);
+      if (found) {
+        setTimeout(() => found.layer.openPopup(), 1200);
+      }
+    }
+
+    function switchDayTimeline(day, tab) {
+      document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      document.getElementById('timeline-day1').style.display = day === 'day1' ? 'flex' : 'none';
+      document.getElementById('timeline-day2').style.display = day === 'day2' ? 'flex' : 'none';
+      document.getElementById('timeline-day3').style.display = day === 'day3' ? 'flex' : 'none';
+    }
+
+    function setSpotTab(filter, btn) {
+      currentTabFilter = filter;
+      document.querySelectorAll('#category-tab-buttons .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSpots();
+    }
+
+    function createCardHtml(s) {
+      return `
+        <div class="spot-card">
+          <div class="spot-img-box">
+            <img src="${s.img}" alt="${s.name}">
+            <span class="spot-cat-tag cat-food">🍖 추천맛집</span>
+            <span class="spot-distance">${s.dist}</span>
+          </div>
+          <div class="spot-body">
+            <div>
+              <h3 class="spot-title">${s.name}</h3>
+              <div class="spot-tags">
+                ${s.tags.map(t => `<span class="spot-tag">#${t}</span>`).join('')}
+              </div>
+              <p class="spot-desc">${s.desc}</p>
+              <div class="spot-menu">
+                <strong>💡 주요 메뉴/특징:</strong> ${s.menu}
+              </div>
+            </div>
+            <div class="spot-footer-btns">
+              <button onclick="focusMapSpot(${s.lat}, ${s.lng}, '${s.name}')" class="btn btn-outline btn-sm">
+                📍 지도 위치
+              </button>
+              <a href="${s.naverUrl}" target="_blank" class="btn btn-primary btn-sm">
+                🗺️ 네이버 길찾기
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSpots() {
+      const searchVal = document.getElementById('spot-search').value.toLowerCase().trim();
+      const grid = document.getElementById('grid-all');
+
+      const items = restaurantsData.filter(s => {
+        if (currentTabFilter !== 'all') {
+          if (currentTabFilter === 'korean' && s.subCat !== 'korean') return false;
+          if (currentTabFilter === 'special' && s.subCat !== 'special') return false;
+          if (currentTabFilter === 'meat' && s.subCat !== 'meat') return false;
+        }
+
+        const matchesSearch = s.name.toLowerCase().includes(searchVal) || 
+                              s.tags.some(t => t.toLowerCase().includes(searchVal)) ||
+                              s.desc.toLowerCase().includes(searchVal) ||
+                              s.dist.toLowerCase().includes(searchVal);
+        return matchesSearch;
+      });
+
+      grid.innerHTML = items.map(s => createCardHtml(s)).join('');
+    }
+
+    function toggleCheck(el) {
+      const checkbox = el.querySelector('input[type="checkbox"]');
+      checkbox.checked = !checkbox.checked;
+      if (checkbox.checked) {
+        el.classList.add('checked');
+      } else {
+        el.classList.remove('checked');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      renderSpots();
+    });
+  </script>
+</body>
+</html>
